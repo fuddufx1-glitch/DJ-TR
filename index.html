@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I am Sorry! 🥺</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #ffe6e6; /* Light pink background */
+            font-family: 'Quicksand', sans-serif;
+            overflow: hidden;
+        }
+
+        /* Floating Hearts Background */
+        .hearts-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* The Letter Box Container */
+        .envelope-wrapper {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(255, 71, 87, 0.2);
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+            border: 5px solid #ff4757;
+            position: relative;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .gif-container img {
+            width: 150px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #ff4757;
+            font-size: 2.5rem;
+            margin: 10px 0;
+        }
+
+        .message {
+            font-size: 1.1rem;
+            color: #555;
+            line-height: 1.5;
+            margin-bottom: 25px;
+        }
+
+        /* Buttons Section */
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            position: relative;
+            height: 50px;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        #yes-btn {
+            background: #ff4757;
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 71, 87, 0.4);
+        }
+
+        #no-btn {
+            background: #ced4da;
+            color: #495057;
+            position: absolute; /* Dynamic movement ke liye */
+        }
+
+        /* Success Message */
+        #success-msg {
+            display: none;
+            color: #2ed573;
+            font-size: 1.5rem;
+            margin-top: 20px;
+            font-family: 'Dancing Script', cursive;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hearts-bg">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM2UzNWZjYTgxNGVmNzQ4YThkMTdlNzU2ZTE0NWM0NDhiNjMxNmFjNyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/26BRv0ThflsHCqDrG/giphy.gif" width="100%" height="100%" style="opacity: 0.1; object-fit: cover;">
+    </div>
+
+    <div class="envelope-wrapper">
+        <div class="gif-container">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJtZzZyeXo0bmR5bmR5bmR5bmR5bmR5bmR5bmR5bmR5bmR5bmR5JmN0PWc/L95W4wv8nnb9K/giphy.gif" alt="Sorry GIF">
+        </div>
+        
+        <h1>I'm So Sorry! 🥺</h1>
+        
+        <div class="message" id="main-content">
+            <p>Mujhe pata hai main thoda sa (bohot saara) pagal hoon, par mera irada tumhara dil dukhana nahi tha.</p>
+            <p><b>Kya tum mujhe maaf karoge?</b></p>
+            
+            <div class="btn-group">
+                <button id="yes-btn" onclick="sayYes()">Haa ❤️</button>
+                <button id="no-btn" onmouseover="moveButton()">Nahi 😡</button>
+            </div>
+        </div>
+
+        <div id="success-msg">
+            Yayyy! I promise main aage se dhyan rakhunga! I love you! 🥰✨
+        </div>
+    </div>
+
+    <script>
+        function moveButton() {
+            const btn = document.getElementById('no-btn');
+            // Screen ke andar hi random position dhundhna
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth - 50);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight - 50);
+            
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        function sayYes() {
+            document.getElementById('main-content').style.display = 'none';
+            document.getElementById('success-msg').style.display = 'block';
+            document.querySelector('h1').innerText = "Thank Youuu! 🥰";
+            // Naya happy GIF replace karna
+            document.querySelector('.gif-container img').src = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNXB0emR6ZzR5bmR5bmR5bmR5bmR5bmR5bmR5bmR5bmR5bmR5bmR5JmN0PWc/143v0Z47r9GK5O/giphy.gif";
+        }
+    </script>
+</body>
+</html>
